@@ -1,23 +1,3 @@
-function initAsideDock() {
-  const dock = document.querySelector('.aside-dock');
-  const aside = dock?.querySelector('.links-column') || document.querySelector('.links-column');
-  if (!aside) return;
-  const mobile = window.matchMedia('(max-width: 680px)');
-  function update() {
-    // CSS sticky is bounded by the reading row. Scrolling back restores it
-    // naturally; overflow belongs to the aside, not to the page scroll.
-    aside.classList.remove('is-docked', 'is-footer-covered');
-    aside.inert = false;
-    aside.style.removeProperty('left');
-    aside.style.removeProperty('width');
-    dock?.style.removeProperty('min-height');
-    aside.classList.toggle('is-overflowing', !mobile.matches && aside.scrollHeight > aside.clientHeight + 1);
-  }
-  update();
-  new ResizeObserver(update).observe(aside);
-  window.addEventListener('resize', update);
-}
-
 function initReadingFooterAccordion() {
   const root = document.getElementById('reading-footer-accordion');
   if (!root) return;
@@ -88,7 +68,7 @@ function initArticleShare() {
   });
 }
 
-initAsideDock();initReadingFooterAccordion();initArticleShare();
+initReadingFooterAccordion();initArticleShare();
 
 function articleAnchorClearance(base,headerBottom,headingPosition,headingTop,headingHeight){
  const sticky=headingPosition==='sticky'||headingPosition==='fixed';
@@ -325,16 +305,15 @@ function initCalendar(aside,items){
     motion.addEventListener('change',stop,{once:true});
   }
   const headings=[...document.querySelectorAll('.article-body h2[id]')];
-  const sleeve=document.querySelector('.article-heading');
   if(headings.length){
     const contents=[...document.querySelectorAll('.article-contents a')];
     function sync(){
       const bottom=document.querySelector('.header-sticky').getBoundingClientRect().bottom;
-      const sticky=getComputedStyle(sleeve).position==='sticky';
-      const edge=Math.max(bottom,sticky?sleeve.getBoundingClientRect().bottom:0)+22;
+      // Only the navigation header can cover a section in this layout.
+      const edge=bottom+32;
       const target=headings.find(h=>'#'+h.id===location.hash);
       const visible=target?.getBoundingClientRect();
-      let active=headings.filter(h=>h.getBoundingClientRect().top<=Math.max(edge,matchMedia('(max-width:680px)').matches?171:303)).pop();
+      let active=headings.filter(h=>h.getBoundingClientRect().top<=edge).pop();
       if(visible && visible.top>=bottom-1 && visible.top<innerHeight-4 &&
          (visible.top<=edge+12 || scrollY+innerHeight>=document.documentElement.scrollHeight-3))active=target;
       for(const a of contents) {
@@ -345,20 +324,15 @@ function initCalendar(aside,items){
     for (const name of ['scroll','hashchange','resize','pageshow']) addEventListener(name,sync,{passive:true});
     document.fonts.ready.then(()=>requestAnimationFrame(sync));sync();
   }
-  if(sleeve) {
-    const short=()=>sleeve.classList.toggle('release-heading-static',sleeve.offsetHeight+110>innerHeight*.58);
-    new ResizeObserver(short).observe(sleeve);addEventListener('resize',short);short();
-  }
   if(document.querySelector('#topics-layout')){
     const params=new URLSearchParams(location.search);
     const cat=params.get('category'), cycle=params.get('cycle');
     const target=items.find(r=>!r.date && r.code===(cat||cycle) && r.type===(cat?'category':'cycle'));
     if(target&&!(cat&&cycle))location.replace(new URL(target.path+location.hash,root).href);
     const aside=document.querySelector('#topics-aside');
-    const snapshots=()=>history.replaceState({...history.state,asideY:aside.scrollTop,blogY:scrollY},'');
+    const snapshots=()=>history.replaceState({...history.state,blogY:scrollY},'');
     document.addEventListener('click',e=>{if(e.target.closest('a'))snapshots()},true);
     addEventListener('pageshow',()=>{
-      if(history.state?.asideY!==undefined)aside.scrollTop=history.state.asideY;
       if(history.state?.blogY!==undefined&&!location.hash)scrollTo({top:history.state.blogY,behavior:'instant'});
     });
     if(document.querySelector('.publication-calendar')) initCalendar(aside,items.filter(x=>x.date));

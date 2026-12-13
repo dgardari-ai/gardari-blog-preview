@@ -18,8 +18,21 @@
  .changing-panel .accordion-panel{transition:flex-basis .62s cubic-bezier(.2,.72,.13,1)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
-@media(max-height:540px){.main-article>.article-heading{position:static}}
-.main-article>.article-heading.release-heading-static{position:static}
+/* Вариант А «Вместе». Заголовок и колонка остаются в одном потоке.
+   Высота первой строки сетки определяется её наибольшим содержимым. */
+.content-grid > .aside-dock > .links-column,
+.main-article > .article-heading{
+  position:static;
+  top:auto;
+  max-height:none;
+  overflow:visible;
+  overscroll-behavior:auto;
+  transition:none
+}
+.main-article > .article-heading::before{display:none}
+@media(min-width:681px){
+  .page-shell .main-article h2[id]{scroll-margin-top:113px}
+}
 .mobile-contents .current-article-title,.mobile-contents .current-article-date{display:none}
 .mobile-contents .current-article-contents{margin-top:0}
 .archive-feature-title,.archive-result,.card-media{text-decoration:none}
@@ -31,8 +44,13 @@
 .related-recommendation .simple-link small{font-size:12px;line-height:1.4}
 .section-tab .tab-name{line-height:1.12}
 .footer-resource-tab .tab-name{bottom:12%;line-height:1.15;letter-spacing:-.03em}
-.footer-resource-tab.platform .tab-name{font-size:clamp(7px,.92vw,10px)}
-@media(max-width:680px){.footer-resource-tab.platform .tab-name{font-size:clamp(7px,2vw,10px)}}
+/* Две строки по ширине самой вкладки, включая узкую сетку планшета. */
+.footer-resource-tab.platform{container-type:inline-size}
+.footer-resource-tab.platform .tab-name{
+  font-size:7px;
+  font-size:min(9px,13.2cqi);
+  white-space:nowrap
+}
 @media(max-width:380px){.panel-caption span{font-size:12px;line-height:1.26}.panel-caption strong{font-size:20px}}
 @media(max-width:800px) and (min-width:681px){.panel-caption{inset:auto 12px 14px;gap:6px}.panel-caption strong{font-size:24px}}
 @media(max-width:680px){.accordion-track{padding-inline:1px}.panel-caption{max-height:calc(100% - 32px);overflow-y:auto;pointer-events:auto}.article-meta{line-height:1.35}}
