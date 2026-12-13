@@ -37,7 +37,7 @@
       navigation.inert = open;
       if (!open && results) {
         results.hidden = true;
-        input.setAttribute('aria-expanded', 'false');
+        
       }
       if (focus) (open ? input : toggle).focus({preventScroll: true});
     }

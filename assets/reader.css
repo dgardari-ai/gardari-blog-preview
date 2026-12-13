@@ -1,0 +1,48 @@
+/* Production corrections against the accepted article, home and catalogue. */
+:root { --calm-blue:#52748a; --date-blue:#52748a }
+.section-heading,.archive-feature time,.card-date,.current-article-date,.calendar-note,.search-results-label,.search-result small,.page-shell .article-heading .article-author{color:#48687e}
+.search-result small,.search-results-label{font-size:11px;line-height:1.45}
+.search-result span{font:14px/1.35 Arial,sans-serif}
+.search-result{overflow-wrap:anywhere}
+.search-result:focus-visible{outline:2px solid #252729;outline-offset:-2px}
+.search-results{max-height:min(55dvh,430px);overscroll-behavior:contain}
+:root:not(.reader-js) .search-field,:root:not(.reader-js) .search-submit{display:none}
+:root:not(.reader-js) .search-rail::after{content:"БЛОГ ГАРДАРИ";margin-left:12px;font:600 11px var(--mono)}
+:root:not(.reader-js) .search-rail{overflow:hidden}
+:root:not(.reader-js) .publication-calendar{display:none}
+:root:not(.reader-js) .calendar-block{display:none}
+.accordion-panel{transition:none}
+.image-accordion{overflow:clip}
+.accordion-track{max-width:100%}
+@media(min-width:681px) and (prefers-reduced-motion:no-preference){
+ .changing-panel .accordion-panel{transition:flex-basis .62s cubic-bezier(.2,.72,.13,1)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+@media(max-height:540px){.main-article>.article-heading{position:static}}
+.main-article>.article-heading.release-heading-static{position:static}
+.mobile-contents .current-article-title,.mobile-contents .current-article-date{display:none}
+.mobile-contents .current-article-contents{margin-top:0}
+.archive-feature-title,.archive-result,.card-media{text-decoration:none}
+.card-placeholder{display:flex;flex-direction:column;justify-content:center;align-items:center;color:#425a6c;gap:.45em;font:600 12px/1.3 var(--mono);letter-spacing:.04em}
+.card-placeholder b{font:700 clamp(24px,4.2vw,52px)/1 Arial,sans-serif}
+.card-placeholder:hover{background:#e5ecef}
+.card-placeholder span{text-align:center;padding:0 6px}
+.card-title a,.simple-link,.tab-name,.reading-next-link,.footer-record-title,.article-body a,.article-body h2,.article-heading h1{overflow-wrap:anywhere}
+.related-recommendation .simple-link small{font-size:12px;line-height:1.4}
+.section-tab .tab-name{line-height:1.12}
+.footer-resource-tab .tab-name{bottom:12%;line-height:1.15;letter-spacing:-.03em}
+.footer-resource-tab.platform .tab-name{font-size:clamp(7px,.92vw,10px)}
+@media(max-width:680px){.footer-resource-tab.platform .tab-name{font-size:clamp(7px,2vw,10px)}}
+@media(max-width:380px){.panel-caption span{font-size:12px;line-height:1.26}.panel-caption strong{font-size:20px}}
+@media(max-width:800px) and (min-width:681px){.panel-caption{inset:auto 12px 14px;gap:6px}.panel-caption strong{font-size:24px}}
+@media(max-width:680px){.accordion-track{padding-inline:1px}.panel-caption{max-height:calc(100% - 32px);overflow-y:auto;pointer-events:auto}.article-meta{line-height:1.35}}
+@media(max-width:680px){:root:not(.reader-js) .matrix-nav{grid-template-columns:repeat(4,minmax(0,61px));justify-content:space-between;gap:6px}:root:not(.reader-js) .matrix-header{height:auto}}
+@media(min-width:681px){.accordion-panel.is-open .panel-caption{max-height:calc(100% - 42px);overflow-y:auto;pointer-events:auto}}
+.promo-action:hover,.share-article:hover{background:#405f73;color:white}
+.main-article .editorial-source{font:500 12px/1.48 var(--mono);color:#425a6c;margin:18px 0}
+.main-article .editorial-source a{color:inherit;text-decoration:underline}
+.editorial-source a:focus-visible,.section-tab:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.footer-publication-info a,.archive-results a{overflow-wrap:anywhere}
+[id^="card-"],#cycles,#categories{scroll-margin-top:114px}
+.skip-link{position:fixed;top:-90px;left:15px;z-index:101;padding:12px;background:var(--yellow);color:var(--ink)}
+.skip-link:focus{top:12px}
