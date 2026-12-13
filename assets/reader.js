@@ -182,6 +182,39 @@ function initCalendar(aside,items){
   const status = document.getElementById('search-status');
   const root = new URL('../', document.currentScript.src);
   const items = window.blogCatalog;
+  // Measure the actual labels, including changes to text size without a window resize.
+  // The available width comes from the original row, not the expanded tabs.
+  function arrangeTabs(nav,footer){
+    if(!nav || !window.ResizeObserver)return;
+    const labels=[...nav.querySelectorAll('.tab-name')];
+    const frame=nav.parentElement;
+    const phone=matchMedia('(max-width:680px)');
+    nav.classList.add('tabs-measured');
+    function fit(){
+      const width=Math.max(...labels.map(el=>el.offsetWidth));
+      if(footer){
+        const row=(nav.clientWidth-30)/4;
+        const normal=phone.matches?row:Math.min(61,row);
+        nav.classList.toggle('tabs-roomy',width+4>normal);
+        return;
+      }
+      const compact=phone.matches;
+      const base=compact?frame.querySelector('.search-rail').offsetHeight:61;
+      const side=Math.max(61,width+6);
+      const roomy=width+4>base || labels.some(el=>el.offsetHeight+32>base);
+      frame.style.setProperty('--tab-side',side+'px');
+      nav.classList.toggle('tabs-roomy',roomy);
+      nav.classList.toggle('tabs-paired',roomy && compact && frame.clientWidth-base-14 < 4*side+6);
+      document.documentElement.style.setProperty('--extra-header',Math.max(0,frame.offsetHeight-base)+'px');
+    }
+    const observer=new ResizeObserver(fit);
+    labels.forEach(label=>observer.observe(label));
+    observer.observe(footer?nav:frame);
+    phone.addEventListener('change',fit);
+    fit();
+  }
+  arrangeTabs(document.getElementById('matrix-nav'),false);
+  arrangeTabs(document.getElementById('footer-resource-nav'),true);
   const normalize = value => value.toLocaleLowerCase('ru').replace(/ё/g, 'е').replace(/\s+/g,' ').trim();
   const indexed = items.map(item => ({
     ...item, name:normalize(item.title), haystack:normalize([item.title,item.topic,item.detail].join(' '))

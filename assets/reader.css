@@ -44,12 +44,74 @@
 .related-recommendation .simple-link small{font-size:12px;line-height:1.4}
 .section-tab .tab-name{line-height:1.12}
 .footer-resource-tab .tab-name{bottom:12%;line-height:1.15;letter-spacing:-.03em}
-/* Две строки по ширине самой вкладки, включая узкую сетку планшета. */
-.footer-resource-tab.platform{container-type:inline-size}
-.footer-resource-tab.platform .tab-name{
-  font-size:7px;
-  font-size:min(9px,13.2cqi);
+/* Four tabs by default. Give enlarged type room without clipping or scaling the letters. */
+.matrix-nav .tab-name,.matrix-nav .section-tab.is-reserved .tab-name{font-size:.5rem}
+.footer-resource-tab .tab-name{font-size:.4875rem}
+.section-tab .tab-number{font-size:.56875rem;width:max(22px,min(36%,1.65em));height:auto;aspect-ratio:1}
+.footer-resource-nav{container-type:inline-size}
+.footer-resource-tab.platform .tab-name{font-size:.5rem;font-size:clamp(.4rem,calc(.5rem + (100cqi - 274px)*.033),.5625rem)}
+.tabs-measured .tab-name{
+  width:max-content;
+  left:0;
+  right:0;
+  margin-inline:auto;
   white-space:nowrap
+}
+.footer-resource-nav.tabs-roomy{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  justify-items:center
+}
+.footer-resource-nav.tabs-roomy .section-tab{max-width:152px}
+.footer-resource-nav.tabs-roomy .tab-name{max-width:calc(100% - 6px);white-space:normal;text-wrap:balance}
+@media(max-width:380px){
+  .reading-footer:has(.tabs-roomy) .footer-fold-trigger{gap:7px;letter-spacing:-.03em}
+  .reading-footer:has(.tabs-roomy) .footer-fold-mark{flex-basis:1.04em;width:1.04em;height:1.04em}
+}
+.matrix-nav.tabs-roomy{
+  grid-template-columns:repeat(4,var(--tab-side));
+  gap:6px
+}
+.matrix-nav.tabs-roomy .section-tab{
+  width:var(--tab-side);
+  height:var(--tab-side)
+}
+@media(min-width:681px){
+  .matrix-header:has(.tabs-roomy) .search-rail{height:var(--tab-side)}
+}
+@media(max-width:680px){
+  body[data-phone-site="1"] .matrix-nav.tabs-roomy{
+    justify-content:space-between;
+    grid-template-columns:repeat(4,var(--tab-side));
+    gap:2px
+  }
+  body[data-phone-site="1"] .matrix-nav.tabs-paired{
+    grid-template-columns:repeat(2,var(--tab-side));
+    justify-content:space-evenly;
+    row-gap:6px
+  }
+  body[data-phone-site="1"] .matrix-header:has(.tabs-roomy){height:auto;min-height:var(--phone-menu-size)}
+  .matrix-header:has(.tabs-roomy) .search-rail{top:50%;translate:0 -50%}
+}
+:root:has(.matrix-nav.tabs-roomy){scroll-padding-top:var(--extra-header,0px)}
+.section-heading span,.footer-record-title,.panel-caption,.catalog-description,.calendar-note{min-width:0;overflow-wrap:anywhere}
+.reading-footer-intro{min-width:0}
+.reading-footer-intro h2,.reading-footer-kicker,.sidebar-kicker,.footer-fold-heading,.footer-fold-trigger>span:first-child{overflow-wrap:anywhere}
+
+.article-body,.detail-description,.archive-feature-title,.resource-promo h2,.article-meta,.article-heading h1,
+.article-body p,.article-body li,.article-body blockquote,.card-description,.panel-caption strong{overflow-wrap:anywhere}
+.footer-fold-mark{flex-basis:max(23px,1.25em);width:max(23px,1.25em);height:max(23px,1.25em)}
+.reading-footer:has(.tabs-roomy) .footer-record-title{flex-basis:10em}
+.reading-footer:has(.tabs-roomy) .footer-date-record{row-gap:6px}
+@media(min-width:861px){
+  .reading-footer:has(.tabs-roomy){grid-template-columns: minmax(0,42%) minmax(0,1fr)}
+}
+@media(max-width:860px){
+  .reading-footer:has(.tabs-roomy) .footer-record-title{flex-basis:100%}
+  .reading-footer:has(.tabs-roomy) .footer-date-separator{display:none}
+}
+@media(max-width:780px){
+  .page-shell:has(.tabs-roomy) .reading-next-row{grid-template-columns:minmax(0,1fr)}
+  .page-shell:has(.tabs-roomy) .reading-next-separator{display:none}
 }
 @media(max-width:380px){.panel-caption span{font-size:12px;line-height:1.26}.panel-caption strong{font-size:20px}}
 @media(max-width:800px) and (min-width:681px){.panel-caption{inset:auto 12px 14px;gap:6px}.panel-caption strong{font-size:24px}}
