@@ -54,7 +54,32 @@
 @media(max-width:380px){.panel-caption span{font-size:12px;line-height:1.26}.panel-caption strong{font-size:20px}}
 @media(max-width:800px) and (min-width:681px){.panel-caption{inset:auto 12px 14px;gap:6px}.panel-caption strong{font-size:24px}}
 @media(max-width:680px){.accordion-track{padding-inline:1px}.panel-caption{max-height:calc(100% - 32px);overflow-y:auto;pointer-events:auto}.article-meta{line-height:1.35}}
-@media(max-width:680px){:root:not(.reader-js) .matrix-nav{grid-template-columns:repeat(4,minmax(0,61px));justify-content:space-between;gap:6px}:root:not(.reader-js) .matrix-header{height:auto}}
+/* Keep the same single row before the phone controls or search index arrive. */
+@media(max-width:680px){
+  :root:not(.reader-js) .search-rail::after{content:none}
+  [data-phone-site="1"]:not(.phone-site-ready) .matrix-header{
+    grid-template-columns:var(--phone-menu-size) minmax(0,1fr);
+    gap:14px;
+    height:var(--phone-menu-size)
+  }
+  [data-phone-site="1"]:not(.phone-site-ready) .matrix-nav{
+    grid-template-columns:repeat(4,var(--phone-menu-size));
+    justify-content:space-between;
+    gap:0
+  }
+  [data-phone-site="1"]:not(.phone-site-ready) .section-tab:not(.footer-resource-tab),
+  [data-phone-site="1"]:not(.phone-site-ready) .search-rail{
+    width:var(--phone-menu-size);
+    height:var(--phone-menu-size);
+    padding:6px
+  }
+}
+/* Reserve the initial calendar while its data loads. Without JS it stays omitted. */
+@media(scripting:enabled){
+  :root:not(.reader-js) .calendar-block,
+  :root:not(.reader-js) .publication-calendar{display:block;visibility:hidden}
+  :root:not(.reader-js) .calendar-days:empty{aspect-ratio:7/5}
+}
 @media(min-width:681px){.accordion-panel.is-open .panel-caption{max-height:calc(100% - 42px);overflow-y:auto;pointer-events:auto}}
 .promo-action:hover,.share-article:hover{background:#405f73;color:white}
 .main-article .editorial-source{font:500 12px/1.48 var(--mono);color:#425a6c;margin:18px 0}
